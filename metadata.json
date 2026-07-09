@@ -1,0 +1,11 @@
+{
+  "name": "Remix: IT-InfoTech Attendance System",
+  "description": "A secure, location-based attendance tracker for Students, Faculty, and Staff using GPS verification, QR code scanning, offline caching, and real-time admin monitoring with payroll reporting.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

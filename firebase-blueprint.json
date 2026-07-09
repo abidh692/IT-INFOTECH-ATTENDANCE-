@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a student, faculty, staff, or admin user profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "faculty", "staff", "student"] },
+        "loginId": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "hourlyRate": { "type": "number" },
+        "department": { "type": "string" },
+        "studentId": { "type": "string" },
+        "phone": { "type": "string" },
+        "active": { "type": "boolean" },
+        "course": { "type": "string" },
+        "batchTiming": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "parentMobileNumber": { "type": "string" },
+        "courseStatus": { "type": "string", "enum": ["Active", "Completed", "On Leave"] },
+        "jobTiming": { "type": "string" },
+        "salary": { "type": "number" },
+        "facultyType": { "type": "string", "enum": ["Junior Faculty", "Senior Faculty"] },
+        "staffType": { "type": "string", "enum": ["Counsellor Staff", "Marketing Staff"] },
+        "profilePicture": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role", "loginId", "passwordHash", "hourlyRate", "active"]
+    },
+    "AttendanceLog": {
+      "title": "AttendanceLog",
+      "description": "An attendance log for a user at a specific worksite and time.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string", "enum": ["admin", "faculty", "staff", "student"] },
+        "timestamp": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "status": { "type": "string", "enum": ["present", "late", "absent", "halfDay", "leave"] },
+        "verifiedMethod": { "type": "string", "enum": ["QR", "Manual"] },
+        "workSiteName": { "type": "string" },
+        "verifiedGps": { "type": "boolean" },
+        "device": { "type": "string" },
+        "isSynced": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "userName", "userRole", "timestamp", "date", "time", "latitude", "longitude", "status", "verifiedMethod", "workSiteName", "verifiedGps", "device"]
+    },
+    "Worksite": {
+      "title": "Worksite",
+      "description": "A physical or virtual worksite zone with GPS coordinate boundaries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "radius": { "type": "number" },
+        "qrCodePayload": { "type": "string" },
+        "type": { "type": "string", "enum": ["student_class", "faculty_lounge", "staff_office"] }
+      },
+      "required": ["id", "name", "latitude", "longitude", "radius", "qrCodePayload", "type"]
+    },
+    "Payroll": {
+      "title": "Payroll",
+      "description": "Financial ledger record representing an employee's or faculty member's monthly payroll calculation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "role": { "type": "string", "enum": ["faculty", "staff"] },
+        "month": { "type": "string" },
+        "hoursWorked": { "type": "number" },
+        "hourlyRate": { "type": "number" },
+        "grossPay": { "type": "number" },
+        "deductions": { "type": "number" },
+        "netPay": { "type": "number" },
+        "status": { "type": "string", "enum": ["Draft", "Approved", "Paid"] },
+        "generatedDate": { "type": "string" },
+        "baseSalary": { "type": "number" },
+        "lateDays": { "type": "number" },
+        "lateDeduction": { "type": "number" },
+        "halfDays": { "type": "number" },
+        "halfDayDeduction": { "type": "number" },
+        "leaveDays": { "type": "number" },
+        "leaveDeduction": { "type": "number" },
+        "absentDays": { "type": "number" },
+        "absentDeduction": { "type": "number" }
+      },
+      "required": ["id", "userId", "userName", "role", "month", "hoursWorked", "hourlyRate", "grossPay", "deductions", "netPay", "status", "generatedDate"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Represents a leave application submitted by an employee/staff member, subject to admin approval.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "appliedDate": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "rejectionReason": { "type": "string" }
+      },
+      "required": ["id", "userId", "userName", "userRole", "startDate", "endDate", "reason", "status", "appliedDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile definitions."
+    },
+    "/attendance_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AttendanceLog" },
+      "description": "Recorded attendance sessions."
+    },
+    "/worksites/{worksiteId}": {
+      "schema": { "$ref": "#/entities/Worksite" },
+      "description": "Defined geo-fence worksite objects."
+    },
+    "/payrolls/{payrollId}": {
+      "schema": { "$ref": "#/entities/Payroll" },
+      "description": "Generated monthly payroll reports."
+    },
+    "/leave_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Leave requests submitted by staff and processed by admin."
+    }
+  }
+}
